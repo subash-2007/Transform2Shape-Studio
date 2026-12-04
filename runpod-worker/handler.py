@@ -3,6 +3,7 @@ import shutil
 import tempfile
 from pathlib import Path
 from typing import Any
+import runpod
 
 from src.image_utils import (
     ImageInputError,
@@ -106,8 +107,6 @@ def handler(job: dict[str, Any]) -> dict[str, Any]:
 
 
 if __name__ == "__main__":
-    import runpod
-
     # Pre-warm model at worker startup if weights & CUDA are available
     try:
         engine.ensure_loaded()

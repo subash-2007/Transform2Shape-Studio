@@ -107,3 +107,24 @@ def test_handler_mocked_sf3d_inference():
     assert res["metadata"]["faces"] > 0
     raw_glb = base64.b64decode(res["glb_base64"])
     assert raw_glb.startswith(b"glTF")
+
+
+def test_runpod_entrypoint_and_dockerfile():
+    import runpy
+
+    handler_src = (WORKER_ROOT / "handler.py").read_text(encoding="utf-8")
+    dockerfile_src = (WORKER_ROOT / "Dockerfile").read_text(encoding="utf-8")
+    reqs_src = (WORKER_ROOT / "requirements.txt").read_text(encoding="utf-8")
+
+    assert "import runpod" in handler_src
+    assert 'runpod.serverless.start({"handler": handler})' in handler_src
+    assert 'CMD ["python", "-u", "handler.py"]' in dockerfile_src
+    assert "runpod" in reqs_src.lower()
+
+    with patch("runpod.serverless.start") as mock_start, patch.object(
+        worker_handler.engine, "ensure_loaded", side_effect=ModelInitError("No CUDA locally")
+    ):
+        runpy.run_path(str(WORKER_ROOT / "handler.py"), run_name="__main__")
+        mock_start.assert_called_once()
+        call_arg = mock_start.call_args[0][0]
+        assert "handler" in call_arg and callable(call_arg["handler"])

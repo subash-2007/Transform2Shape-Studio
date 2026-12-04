@@ -32,15 +32,15 @@ RUN git clone --depth 1 https://github.com/Stability-AI/stable-fast-3d.git /opt/
 
 ENV PYTHONPATH="/opt/stable-fast-3d:/app"
 
-# Install RunPod worker dependencies
-COPY requirements.txt /app/requirements.txt
+# Install RunPod worker dependencies (build context: repository root)
+COPY runpod-worker/requirements.txt /app/requirements.txt
 RUN pip install -r /app/requirements.txt
 
 # Ensure cache directories exist even if no network volume is mounted
 RUN mkdir -p /runpod-volume/huggingface /runpod-volume/torch /runpod-volume/u2net
 
 # Copy worker application code
-COPY src/ /app/src/
-COPY handler.py /app/handler.py
+COPY runpod-worker/src/ /app/src/
+COPY runpod-worker/handler.py /app/handler.py
 
-CMD ["python", "-u", "/app/handler.py"]
+CMD ["python", "-u", "handler.py"]

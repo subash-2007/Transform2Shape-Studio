@@ -60,7 +60,7 @@ git push origin main
 2. Choose **Deploy from GitHub** (or build & push the Docker image from `runpod-worker/Dockerfile` to Docker Hub / GHCR).
 3. Configure build context:
    - **Dockerfile Path**: `runpod-worker/Dockerfile`
-   - **Docker Build Context**: `runpod-worker`
+   - **Docker Build Context**: `.` (repository root, RunPod's default)
 4. **Select a Compatible NVIDIA GPU**:
    - Recommended: **RTX A4000 (16 GB)**, **RTX A5000 / L4 (24 GB)**, or **RTX 4090 (24 GB)** (CUDA 12.1+ compatible).
 5. **Worker & Scaling Settings**:

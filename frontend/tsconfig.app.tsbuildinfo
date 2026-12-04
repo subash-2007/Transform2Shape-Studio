@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/dashboardpage.tsx","./src/components/exportpage.tsx","./src/components/meshdoctorpage.tsx","./src/components/modelviewer3d.tsx","./src/components/projectspage.tsx","./src/components/settingspage.tsx","./src/components/workspacepage.tsx","./src/lib/api.ts","./src/types/api.ts"],"version":"5.9.3"}
